@@ -8,6 +8,7 @@ import {GameEvent, GameListItem} from '../game-list-item/game-list-item';
   styleUrl: './game-list.css',
   templateUrl: './game-list.html',
   imports: [GameListItem],
+  standalone: true,
 })
 export class GameList {
   doGameEvent(event: GameEvent): void {

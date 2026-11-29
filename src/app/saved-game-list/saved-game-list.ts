@@ -7,6 +7,7 @@ import { Saved } from '../services/saved';
   selector: 'app-saved-game-list',
   styleUrl: './saved-game-list.css',
   templateUrl: './saved-game-list.html',
+  standalone: true,
 })
 export class SavedGameList {
   private gameCollection = inject(GameCollection);

@@ -7,6 +7,7 @@ import { Directive, Input, input, signal } from '@angular/core';
     '(mouseleave)': 'active.set(false)',
     '[style.backgroundColor]': "active() ? (color() || '#d6ecff') : ''",
   },
+  standalone: true,
 })
 export class Highlight {
   color = input('', {

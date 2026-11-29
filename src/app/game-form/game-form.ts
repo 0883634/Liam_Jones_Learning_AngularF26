@@ -12,6 +12,7 @@ import { playerValidator } from '../services/validators/player-validator';
   selector: 'app-game-form',
   styleUrl: './game-form.css',
   templateUrl: './game-form.html',
+  standalone: true,
 })
 export class GameForm {
   id = input<number>();

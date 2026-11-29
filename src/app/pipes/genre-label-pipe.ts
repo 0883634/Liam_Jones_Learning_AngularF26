@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'genreLabel',
+  standalone: true,
 })
 export class GenreLabelPipe implements PipeTransform {
   transform(value: string | null | undefined): string {

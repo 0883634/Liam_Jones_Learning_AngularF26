@@ -10,6 +10,7 @@ import { Saved} from '../services/saved';
   selector: 'app-game-detail',
   styleUrl: './game-detail.css',
   templateUrl: './game-detail.html',
+  standalone: true,
 })
 export class GameDetail implements OnInit, OnDestroy {
   id = input.required();

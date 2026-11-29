@@ -5,6 +5,7 @@ import { Directive, input, output } from '@angular/core';
   host: {
     '(click)': 'confirmAction()',
   },
+  standalone: true,
 })
 export class AppConfirm {
   message = input('Are you sure?', {
