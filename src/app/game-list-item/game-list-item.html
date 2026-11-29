@@ -1,39 +1,31 @@
-<div>
-<h2 [appHighlight]="'red'"
-    [appConfirm]="'Delete this game?'"
-    (confirmed)="gameEvent.emit({ id: game().id, action: 'completed' })">
-  {{ game().name | titlecase }}
-</h2>
-<h3>  {{ game().short_description | truncate}}</h3>
+<mat-card appearance="outlined">
 
-<button [routerLink]="['/games', game().id]">View Details</button>
-<button [routerLink]="['/games/edit', game().id]">Edit</button>
-<button [appConfirm]="'Delete this game?'"
-        (confirmed)="gameEvent.emit({ id: game().id, action: 'completed' })">Delete</button>
-<!--
-<p>Latest Version: {{ game().latestVer }}</p>
-<p>Release Date: {{ game().releaseDate }}</p>
+  <mat-card-header>
+    <mat-card-title>
+      {{ game().name | titlecase }}
+    </mat-card-title>
+  </mat-card-header>
 
-@switch (game().localPlayers) {
-  @case (1) {
-    <span>Single Player</span>
-  }
-  @case (2) {
-    <span>Duo Local</span>
-  }
-  @case (4) {
-    <span>Squad Local</span>
-  }
-  @default {
-    <span>{{ game().localPlayers }} Player Local</span>
-  }
-}
+  <mat-card-content>
+    <p>{{ game().short_description | truncate }}</p>
+  </mat-card-content>
 
-@if (game().onlinePlayers) {
-  <p>max online players: {{ game().onlinePlayers }}</p>
+  <mat-card-actions>
+    <button [routerLink]="['/games', game().id]">
+      <mat-icon>visibility</mat-icon>
+      View Details
+    </button>
 
-} @else {
-  <p>no online multiplayer</p>
-}
--->
-</div>
+    <button [routerLink]="['/games/edit', game().id]">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </button>
+    <button
+      [appConfirm]="'Delete this game?'"
+      (confirmed)="gameEvent.emit({ id: game().id, action: 'completed' })">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+  </mat-card-actions>
+
+</mat-card>

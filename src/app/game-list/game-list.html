@@ -2,11 +2,20 @@
   <h2>Game List</h2>
   <h3>(changes are local only)</h3>
 
-  @for (game of gameList(); track game.id) {
+  @for (game of pagedGames(); track game.id) {
     <app-game-list-item [game]="game" (gameEvent)="doGameEvent($event)"></app-game-list-item>
   } @empty {
     <p>no games? :(</p>
   }
+  <mat-paginator
+    [length]="gameList().length"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 20]"
+    [showFirstLastButtons]="true"
+    (page)="onPage($event)"
+    aria-label="Select page of games">
+  </mat-paginator>
 
 </div>
 <footer>September 23, 2026</footer>

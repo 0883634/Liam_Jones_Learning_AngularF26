@@ -1,13 +1,14 @@
 :host {
   display: block;
-  border: 2px solid black;
-  text-align: center;
-  background-color: var(--mat-sys-primary-container);
-  padding: 15px;
-  margin: 10px;
+  margin: 15px;
 }
 
-h2 {
-  margin-top: 0;
-  border-bottom: 1px solid black;
+mat-card {
+  background-color: var(--mat-sys-primary-container);
+}
+
+mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
 }
