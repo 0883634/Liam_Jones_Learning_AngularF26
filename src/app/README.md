@@ -46,3 +46,7 @@ it seems leaving the detail page triggers the OnDestroy, which means its not bei
 //////////////////////////////////////////////////////////
 
 i stored a toggle for dark mode in memory. i chose to store this in memory because it is a setting that the user would not want to manually re apply each time they reload the screen. 
+
+//////////////////////////////////////////////////////////
+
+i made a blue-grey color (#607D8B) for my theme because it looked nice and modern without being too dramatic. 
