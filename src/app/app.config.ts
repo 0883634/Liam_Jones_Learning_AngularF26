@@ -7,11 +7,13 @@ import { MockGameCollection } from './services/mock-game-collection';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { loadingIntercepter } from './services/loading-intercepter';
 import { ErrorIntercepter } from './services/error-intercepter';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
+    provideNativeDateAdapter(),
     provideHttpClient(withInterceptors([loadingIntercepter, ErrorIntercepter])),
     {
       provide: APP_CONFIG,
@@ -28,5 +30,6 @@ export const appConfig: ApplicationConfig = {
       useClass: GameCollection,
       //** ***************************************************************** **//
     },
+
   ],
 };

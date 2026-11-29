@@ -4,11 +4,22 @@ import { GameCollection } from '../services/game-collection';
 import { whiteSpaceValidator } from '../services/validators/whiteSpace-validator';
 import { leagueOfLegendsValidator } from '../services/validators/leagueOfLegends-validator';
 import { playerValidator } from '../services/validators/player-validator';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatIconModule,
+  ],
   selector: 'app-game-form',
   styleUrl: './game-form.css',
   templateUrl: './game-form.html',

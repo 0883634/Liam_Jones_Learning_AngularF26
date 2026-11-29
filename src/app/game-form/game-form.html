@@ -2,42 +2,68 @@
 
 <form [formGroup]="gameForm" (ngSubmit)="onSubmit()">
 
-  <label for="name">Game Name</label>
-  <input #firstField id="name" type="text" formControlName="name">
-  @if (gameForm.controls.name.touched && gameForm.controls.name.hasError('required')) {
-    <p>A game name is required.</p>
-  }
+  <mat-form-field appearance="outline">
+    <mat-label>Game Name</mat-label>
 
-  @if (gameForm.controls.name.touched && gameForm.controls.name.hasError('minlength')) {
-    <p>...you did not find a game that is a single character long.</p>
-  }
+    <input matInput #firstField id="name" type="text" formControlName="name">
+    <mat-hint>Enter a game title</mat-hint>
 
-  @if (gameForm.controls.name.touched && gameForm.controls.name.hasError('whitespace')) {
-    <p>you need to enter text in order to submit entry</p>
-  }
+    @if (gameForm.controls.name.hasError('required')) {
+      <mat-error>A game name is required.</mat-error>
+    }
+    @else if (gameForm.controls.name.hasError('minlength')) {
+      <mat-error>...you did not find a game that is a single character long.</mat-error>
+    }
+    @else if (gameForm.controls.name.hasError('whitespace')) {
+      <mat-error>you need to enter text in order to submit entry</mat-error>
+    }
+    @else if (gameForm.controls.name.hasError('leagueOfLegends')) {
+      <mat-error>no.</mat-error>
+    }
+  </mat-form-field>
 
-  @if (gameForm.controls.name.touched && gameForm.controls.name.hasError('leagueOfLegends')) {
-    <p>no.</p>
-  }
+  <mat-form-field appearance="outline">
+    <mat-label>Description</mat-label>
+    <input matInput formControlName="short_description">
+  </mat-form-field>
 
-  <label for="short_description">Description</label>
-  <input id="short_description" type="text" formControlName="short_description">
+  <mat-form-field appearance="outline">
+    <mat-label>Release Date</mat-label>
 
-  <label for="releaseDate">Release Date</label>
-  <input id="releaseDate" type="text" formControlName="releaseDate">
+    <input
+      matInput
+      [matDatepicker]="picker">
 
-  <label for="genre">Genre</label>
-  <input id="genre" type="text" formControlName="genre">
+    <mat-datepicker-toggle
+      matSuffix
+      [for]="picker">
+    </mat-datepicker-toggle>
 
-  <label for="platform">Platform</label>
-  <input id="platform" type="text" formControlName="platform">
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
 
-  <label for="publisher">Publisher</label>
-  <input id="publisher" type="text" formControlName="publisher">
+  <mat-form-field appearance="outline">
+    <mat-label>Genre</mat-label>
+    <input matInput formControlName="genre">
+  </mat-form-field>
 
-  <label for="developer">Developer</label>
-  <input id="developer" type="text" formControlName="developer">
+  <mat-form-field appearance="outline">
+    <mat-label>Platform</mat-label>
+    <input matInput formControlName="platform">
+  </mat-form-field>
 
-  <button type="submit" [disabled]="gameForm.invalid">{{ id() ? 'Save Changes' : 'Add Game' }}</button>
+  <mat-form-field appearance="outline">
+    <mat-label>Publisher</mat-label>
+    <input matInput formControlName="publisher">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Developer</mat-label>
+    <input matInput formControlName="developer">
+  </mat-form-field>
+
+  <button matButton="filled" type="submit" [disabled]="gameForm.invalid">
+    {{ id() ? 'Save Changes' : 'Add Game' }}
+  </button>
 
 </form>
