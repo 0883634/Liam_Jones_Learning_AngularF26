@@ -1,8 +1,6 @@
-nav button {
-  margin-right: 1rem;
-
+.spacer {
+  flex: 1 1 auto;
 }
-nav {
-  display: flex;
-  justify-content: center;
+mat-sidenav {
+  width: 250px;
 }

@@ -1,17 +1,61 @@
-<nav>
-  @if(loadingService.isLoading()) {
-    <p>the service is loading...</p>
-  } @else {
-    <button routerLink="/games">Games</button>
-    <button routerLink="/saved">Saved Games</button>
-    <button routerLink="/games/new">Add Game</button>
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
 
-    <button (click)="guardService.toggle()">
-      {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-    </button>
-    <button (click)="theme.toggleTheme()">
-      {{ theme.darkMode() ? 'Light Mode' : 'Dark Mode' }}
-    </button>
-  }
+      <a mat-list-item routerLink="/games">
+        Games
+      </a>
 
-</nav>
+      <a mat-list-item routerLink="/saved">
+        Saved Games
+      </a>
+
+      <a mat-list-item routerLink="/games/new">
+        Add Game
+      </a>
+
+      <button mat-list-item (click)="guardService.toggle()">
+        {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+
+      <button mat-list-item (click)="theme.toggleTheme()">
+        {{ theme.darkMode() ? 'Light Mode' : 'Dark Mode' }}
+      </button>
+
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+
+        <button
+          matIconButton
+          aria-label="Open menu"
+          (click)="drawer.toggle()">
+
+          <mat-icon>menu</mat-icon>
+
+        </button>
+
+      }
+
+      <span>Game Collection</span>
+
+      <span class="spacer"></span>
+
+      @if (!isHandset()) {
+        <button matButton routerLink="/games">Games</button>
+        <button matButton routerLink="/saved">Saved Games</button>
+        <button matButton routerLink="/games/new">Add Game</button>
+        <button matButton (click)="guardService.toggle()">
+          {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+        </button>
+
+        <button matButton (click)="theme.toggleTheme()">
+          {{ theme.darkMode() ? 'Light Mode' : 'Dark Mode' }}
+        </button>
+
+      }
+    </mat-toolbar>
+  </mat-sidenav-content>
+</mat-sidenav-container>

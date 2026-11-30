@@ -2,9 +2,11 @@ import { Service, signal, computed, effect, inject, Injectable } from '@angular/
 import { Game } from '../shared/models/game';
 import { APP_CONFIG } from '../shared/config/configuration';
 import { HttpClient } from '@angular/common/http';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Service()
 export class GameCollection {
+  private snackBar = inject(MatSnackBar);
   private http = inject(HttpClient);
   private config = inject(APP_CONFIG);
 
@@ -22,7 +24,6 @@ export class GameCollection {
     }
   }); // im probably gonna have to come back and add stuff back to this.
 
-
   constructor() {
     this.load();
 
@@ -36,7 +37,8 @@ export class GameCollection {
 
     this.http.get<any[]>(`${this.config.apiBaseUrl}/games`).subscribe({
       next: (list) => {
-        this.games.set(list.map((game) => ({
+        this.games.set(
+          list.map((game) => ({
             id: game.id,
             name: game.title,
             short_description: game.short_description,
@@ -59,6 +61,8 @@ export class GameCollection {
 
   removeGame(id: number): void {
     this.games.update((list) => list.filter((game) => game.id !== id));
+
+    this.snackBar.open('Game deleted', 'OK', { duration: 2000 });
   }
 
   getGameById(id: number): Game | undefined {
@@ -67,11 +71,15 @@ export class GameCollection {
 
   addGame(newGame: Game): void {
     this.games.update((list) => [...list, newGame]);
+
+    this.snackBar.open('Game added', 'OK', { duration: 2000 });
   }
 
   updateGame(updatedGame: Game): void {
     this.games.update((list) =>
       list.map((game) => (game.id === updatedGame.id ? updatedGame : game)),
     );
+
+    this.snackBar.open('Game updated', 'OK', { duration: 2000 });
   }
 }
